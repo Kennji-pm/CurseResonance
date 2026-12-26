@@ -1,0 +1,63 @@
+name: CurseResonance
+version: "${project.version}"
+main: org.kennji.curseresonance.CurseResonance
+api-version: "1.20"
+author: _kennji
+description: Curse resonance and debuff synergy engine for PaperMC PvP servers.
+
+softdepend:
+  - WorldGuard
+  - PlaceholderAPI
+
+commands:
+  curseresonance:
+    description: Main CurseResonance command.
+    usage: /curseresonance <help|info|gui|test|give|stats|reload>
+    aliases: [cr, curse, resonance]
+
+permissions:
+  curseresonance.*:
+    description: Grants all CurseResonance permissions.
+    default: op
+    children:
+      curseresonance.admin: true
+      curseresonance.use: true
+  curseresonance.admin:
+    description: Administrative access to all CurseResonance commands and toggles.
+    default: op
+    children:
+      curseresonance.test: true
+      curseresonance.reload: true
+      curseresonance.give: true
+      curseresonance.gui: true
+      curseresonance.stats.others: true
+  curseresonance.use:
+    description: Basic player access.
+    default: true
+    children:
+      curseresonance.info: true
+      curseresonance.stats: true
+  curseresonance.info:
+    description: View resonance details.
+    default: true
+  curseresonance.stats:
+    description: View personal statistics.
+    default: true
+  curseresonance.stats.others:
+    description: View statistics for other players.
+    default: op
+  curseresonance.gui:
+    description: Open the resonance menu.
+    default: op
+  curseresonance.test:
+    description: Trigger test resonances.
+    default: op
+  curseresonance.give:
+    description: Give counter items.
+    default: op
+  curseresonance.reload:
+    description: Reload plugin configuration.
+    default: op
+  curseresonance.bypass:
+    description: Bypass all resonance effects when explicitly granted.
+    default: false

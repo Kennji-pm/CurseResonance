@@ -1,0 +1,471 @@
+# CurseResonance Configuration
+
+general:
+  # Use "*" for all worlds, list world names to allow only those, or [] to disable globally.
+  allowed-worlds:
+    - "*"
+  # Delay after a potion effect changes before evaluating resonances (lets multi-effect hits settle).
+  check-delay-ticks: 3
+  # Periodic check interval for armor/equipment-based resonances.
+  equipment-check-interval-ticks: 20
+  # Cleanup interval for expired cooldowns, immunity, anti-potion warnings, and attacker tracking.
+  cleanup-interval-ticks: 40
+  # Fallback cooldown (ms) when a resonance does not define its own cooldown-ms.
+  global-cooldown-ms: 4000
+  # Prints resonance activation details to console. Keep false on production servers.
+  debug: false
+
+notifications:
+  chat:
+    # Off by default to avoid chat spam; action bar and boss bar handle live feedback.
+    enabled: false
+    cooldown-ms: 6000
+    show-deactivation: false
+  actionbar:
+    enabled: true
+    update-interval-ticks: 20
+    display-duration-ticks: 80
+  bossbar:
+    enabled: true
+    cooldown-ms: 3000
+    duration-ticks: 60
+    # Valid colors: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+    default-color: RED
+    # Valid styles: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+    style: SEGMENTED_10
+    per-resonance-color: true
+  title:
+    enabled: true
+    # Keep false to avoid blinding players with titles during normal combat.
+    for-resonances: false
+    for-chains: true
+    cooldown-ms: 8000
+    fade-in: 5
+    stay: 35
+    fade-out: 10
+
+visuals:
+  particles:
+    enabled: true
+    # Scales particle counts defined per resonance (0.5 = half, 1.0 = default).
+    intensity: 0.75
+    spiral-on-combo: true
+    min-combo-for-spiral: 2
+  sounds:
+    enabled: true
+    # Global multiplier applied to every resonance and chain sound volume.
+    volume-multiplier: 0.65
+  screen-pulse:
+    # Brief darkness flash triggered only at high combo stacks.
+    enabled: true
+    min-combo: 3
+    duration-ticks: 10
+
+mechanics:
+  combo:
+    enabled: true
+    max-stacks: 5
+    reset-seconds: 25
+    # Additional damage/duration ratio per stack above 1 (0.15 = +15% per stack).
+    damage-per-stack: 0.15
+    duration-per-stack: 0.15
+  immunity:
+    # Blocks new activations briefly after a resonance triggers; does not block deactivation.
+    enabled: true
+    duration-ms: 3000
+    notify: false
+  stacking:
+    # Bonus max-health damage when multiple resonances are active at once.
+    enabled: true
+    min-resonances: 2
+    bonus-damage-percent: 0.01
+    max-bonus-percent: 0.04
+    notify: false
+  chain:
+    enabled: true
+    # Maximum seconds between consecutive resonances in a chain sequence.
+    window-seconds: 8
+    # Applies the chain multipliers to the next triggered resonance.
+    apply-bonus-to-next: true
+    definitions:
+      cascade-of-death:
+        sequence:
+          - total-decay
+          - blood-curse
+        damage-multiplier: 1.4
+        duration-multiplier: 1.25
+        effect: EXPLOSION
+        bossbar-color: RED
+      frozen-nightmare:
+        sequence:
+          - frozen-abyss
+          - nightmare-prison
+        damage-multiplier: 1.3
+        duration-multiplier: 1.35
+        effect: FREEZE
+        bossbar-color: BLUE
+      soul-corruption:
+        sequence:
+          - soul-drain
+          - toxic-corruption
+        damage-multiplier: 1.3
+        duration-multiplier: 1.25
+        effect: POISON_CLOUD
+        bossbar-color: GREEN
+      void-flame:
+        sequence:
+          - void-erosion
+          - cursed-flame
+        damage-multiplier: 1.35
+        duration-multiplier: 1.2
+        effect: FIRE_TRAIL
+        bossbar-color: YELLOW
+      ultimate-despair:
+        sequence:
+          - despair
+          - endless-haunting
+          - blood-curse
+        damage-multiplier: 1.75
+        duration-multiplier: 1.5
+        effect: WITHER_STORM
+        bossbar-color: PURPLE
+
+pvp:
+  # How long the last PvP attacker remains linked for Soul Drain, shared damage, and stats.
+  attacker-expire-seconds: 10
+  attacker-shared-damage:
+    enabled: true
+    percent: 0.15
+    notify: false
+  kill-bonus:
+    enabled: false
+    # Executed from console. Placeholders: {killer}, {victim}
+    commands:
+      - "eco give {killer} 100"
+
+# Counter items are tagged with PersistentDataContainer; custom-model-data is kept for resource packs.
+counter-items:
+  soul-shield:
+    enabled: true
+    material: TOTEM_OF_UNDYING
+    custom-model-data: 1001
+    cooldown-ms: 10000
+  purification-totem:
+    enabled: true
+    material: ECHO_SHARD
+    custom-model-data: 1002
+  anti-potion:
+    enabled: true
+    material: POTION
+    custom-model-data: 1003
+    duration-seconds: 30
+    warning-seconds: 5
+    color-rgb: "128,48,180"
+  soul-totem:
+    enabled: true
+    material: TOTEM_OF_UNDYING
+    custom-model-data: 1004
+    resurrection-heal-percent: 0.5
+    clear-effects-on-resurrect: true
+
+# Per-resonance tuning. Damage values are fractions of target max health (0.04 = 4%).
+resonances:
+  # Trigger: Poison + Wither
+  total-decay:
+    enabled: true
+    cooldown-ms: 5000
+    damage-percent: 0.04
+    dot-ticks: 3
+    dot-interval-ticks: 15
+    bossbar-color: RED
+    particle:
+      type: SOUL_FIRE_FLAME
+      count: 14
+      offset-x: 0.35
+      offset-y: 0.6
+      offset-z: 0.35
+      speed: 0.02
+    sound:
+      type: ENTITY_WITHER_AMBIENT
+      volume: 0.55
+      pitch: 0.6
+
+  # Trigger: Armor with Curse of Vanishing + Curse of Binding (or main hand when require-binding-on-hand is true)
+  despair:
+    enabled: true
+    cooldown-ms: 6000
+    require-binding-on-hand: false
+    duration-ticks: 80
+    mining-fatigue-amplifier: 1
+    weakness-amplifier: 1
+    bossbar-color: WHITE
+    particle:
+      type: ASH
+      count: 16
+      offset-x: 0.4
+      offset-y: 0.6
+      offset-z: 0.4
+      speed: 0.02
+    sound:
+      type: ENTITY_ELDER_GUARDIAN_CURSE
+      volume: 0.45
+      pitch: 0.7
+
+  # Trigger: Blindness + Slowness + Weakness
+  endless-haunting:
+    enabled: true
+    cooldown-ms: 5000
+    duration-ticks: 100
+    nausea-amplifier: 0
+    hunger-amplifier: 1
+    bossbar-color: PURPLE
+    particle:
+      type: WARPED_SPORE
+      count: 18
+      offset-x: 0.45
+      offset-y: 0.65
+      offset-z: 0.45
+      speed: 0.02
+    sound:
+      type: ENTITY_PHANTOM_AMBIENT
+      volume: 0.55
+      pitch: 0.6
+
+  # Trigger: Darkness + Mining Fatigue
+  destructive-darkness:
+    enabled: true
+    cooldown-ms: 5000
+    damage-percent: 0.025
+    duration-ticks: 80
+    unluck-amplifier: 1
+    bossbar-color: WHITE
+    particle:
+      type: SCULK_SOUL
+      count: 14
+      offset-x: 0.4
+      offset-y: 0.6
+      offset-z: 0.4
+      speed: 0.03
+    sound:
+      type: PARTICLE_SOUL_ESCAPE
+      volume: 0.65
+      pitch: 0.5
+
+  # Trigger: Slowness + Mining Fatigue
+  frozen-soul:
+    enabled: true
+    cooldown-ms: 5000
+    duration-ticks: 80
+    slowness-amplifier: 2
+    jump-reduction: true
+    bossbar-color: BLUE
+    particle:
+      type: SNOWFLAKE
+      count: 16
+      offset-x: 0.4
+      offset-y: 0.6
+      offset-z: 0.4
+      speed: 0.02
+    sound:
+      type: BLOCK_GLASS_BREAK
+      volume: 0.55
+      pitch: 0.8
+
+  # Trigger: Poison + Hunger
+  toxic-corruption:
+    enabled: true
+    cooldown-ms: 5000
+    damage-percent: 0.02
+    duration-ticks: 80
+    hunger-amplifier: 1
+    bossbar-color: GREEN
+    particle:
+      type: ITEM_SLIME
+      count: 14
+      offset-x: 0.4
+      offset-y: 0.5
+      offset-z: 0.4
+      speed: 0.02
+    sound:
+      type: ENTITY_SPIDER_AMBIENT
+      volume: 0.55
+      pitch: 0.6
+
+  # Trigger: Levitation + Wither
+  void-erosion:
+    enabled: true
+    cooldown-ms: 5000
+    damage-percent: 0.03
+    levitation-inverse: true
+    pull-velocity: 0.45
+    bossbar-color: PURPLE
+    particle:
+      type: REVERSE_PORTAL
+      count: 18
+      offset-x: 0.45
+      offset-y: 0.8
+      offset-z: 0.45
+      speed: 0.04
+    sound:
+      type: ENTITY_ENDERMAN_SCREAM
+      volume: 0.45
+      pitch: 0.45
+
+  # Trigger: Weakness without Fire Resistance
+  cursed-flame:
+    enabled: true
+    cooldown-ms: 5000
+    fire-duration-ticks: 100
+    damage-percent: 0.015
+    bossbar-color: YELLOW
+    particle:
+      type: SOUL_FIRE_FLAME
+      count: 16
+      offset-x: 0.35
+      offset-y: 0.55
+      offset-z: 0.35
+      speed: 0.04
+    sound:
+      type: ENTITY_BLAZE_AMBIENT
+      volume: 0.55
+      pitch: 0.75
+
+  # Trigger: Blindness + Nausea + Darkness
+  nightmare-prison:
+    enabled: true
+    cooldown-ms: 6000
+    duration-ticks: 100
+    slowness-amplifier: 2
+    mining-fatigue-amplifier: 1
+    bossbar-color: WHITE
+    particle:
+      type: SQUID_INK
+      count: 16
+      offset-x: 0.45
+      offset-y: 0.75
+      offset-z: 0.45
+      speed: 0.02
+    sound:
+      type: ENTITY_WARDEN_HEARTBEAT
+      volume: 0.65
+      pitch: 0.5
+
+  # Trigger: Wither + Weakness + Hunger
+  blood-curse:
+    enabled: true
+    cooldown-ms: 5500
+    damage-percent: 0.04
+    duration-ticks: 100
+    healing-reduction: 0.55
+    bossbar-color: RED
+    particle:
+      type: DRIPPING_LAVA
+      count: 14
+      offset-x: 0.35
+      offset-y: 0.45
+      offset-z: 0.35
+      speed: 0.02
+    sound:
+      type: ENTITY_ZOMBIE_VILLAGER_CURE
+      volume: 0.45
+      pitch: 0.5
+
+  # Trigger: Slowness + Darkness
+  frozen-abyss:
+    enabled: true
+    cooldown-ms: 6500
+    freeze-duration-ticks: 40
+    damage-percent: 0.02
+    bossbar-color: BLUE
+    particle:
+      type: SNOWFLAKE
+      count: 20
+      offset-x: 0.5
+      offset-y: 0.8
+      offset-z: 0.5
+      speed: 0.03
+    sound:
+      type: BLOCK_POWDER_SNOW_STEP
+      volume: 0.65
+      pitch: 0.5
+
+  # Trigger: Wither + Blindness
+  soul-drain:
+    enabled: true
+    cooldown-ms: 5500
+    drain-percent: 0.05
+    attacker-heal-multiplier: 1.0
+    bossbar-color: PURPLE
+    particle:
+      type: SOUL
+      count: 16
+      offset-x: 0.35
+      offset-y: 0.55
+      offset-z: 0.35
+      speed: 0.06
+    sound:
+      type: ENTITY_WARDEN_SONIC_BOOM
+      volume: 0.35
+      pitch: 0.8
+
+  # Trigger: 4 equipped armor pieces with Curse of Vanishing or Curse of Binding
+  cursed-armor:
+    enabled: true
+    cooldown-ms: 8000
+    duration-ticks: 100
+    thorns-multiplier: 1.75
+    damage-taken-bonus: 0.25
+    bossbar-color: PINK
+    particle:
+      type: WITCH
+      count: 16
+      offset-x: 0.45
+      offset-y: 0.75
+      offset-z: 0.45
+      speed: 0.02
+    sound:
+      type: ITEM_ARMOR_EQUIP_NETHERITE
+      volume: 0.6
+      pitch: 0.55
+
+  # Trigger: Poison + Slowness
+  venomous-lethargy:
+    enabled: true
+    cooldown-ms: 5000
+    damage-percent: 0.025
+    duration-ticks: 80
+    weakness-amplifier: 1
+    slowness-amplifier: 1
+    bossbar-color: GREEN
+    particle:
+      type: ITEM_SLIME
+      count: 14
+      offset-x: 0.4
+      offset-y: 0.6
+      offset-z: 0.4
+      speed: 0.02
+    sound:
+      type: ENTITY_SLIME_SQUISH
+      volume: 0.55
+      pitch: 0.65
+
+  # Trigger: Weakness + Nausea
+  shattered-mind:
+    enabled: true
+    cooldown-ms: 6000
+    duration-ticks: 80
+    blindness-amplifier: 0
+    mining-fatigue-amplifier: 1
+    apply-darkness: true
+    bossbar-color: PURPLE
+    particle:
+      type: SMOKE
+      count: 16
+      offset-x: 0.45
+      offset-y: 0.75
+      offset-z: 0.45
+      speed: 0.03
+    sound:
+      type: ENTITY_PHANTOM_HURT
+      volume: 0.5
+      pitch: 0.6

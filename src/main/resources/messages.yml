@@ -1,0 +1,181 @@
+prefix: "&#9B59B6&lCurseResonance &8» &r"
+
+plugin:
+  reloaded: "{prefix}&aConfiguration, messages, and menus reloaded."
+
+display:
+  actionbar-format: "&cActive &8• &r{resonances}"
+  actionbar-separator: "&8, "
+  bossbar-resonance: "{resonance}"
+  bossbar-chain: "&6Chain &8• &r{chain}"
+  chain-title: "&6&lChain Resonance"
+  chain-subtitle: "{chain}"
+
+resonance:
+  activated: "{prefix}&fTriggered {resonance}"
+  deactivated: "{prefix}&7Ended {resonance}"
+
+  total-decay:
+    name: "&4Total Decay"
+    trigger: "Poison + Wither"
+    effect: "Deals decaying damage over time based on max health."
+  despair:
+    name: "&8Despair"
+    trigger: "Curse of Vanishing + Curse of Binding armor"
+    effect: "Inflicts Mining Fatigue and Weakness."
+  endless-haunting:
+    name: "&dEndless Haunting"
+    trigger: "Blindness + Slowness + Weakness"
+    effect: "Inflicts Nausea and Hunger."
+  destructive-darkness:
+    name: "&7Destructive Darkness"
+    trigger: "Darkness + Mining Fatigue"
+    effect: "Deals health-scaled damage and applies Unluck."
+  frozen-soul:
+    name: "&bFrozen Soul"
+    trigger: "Slowness + Mining Fatigue"
+    effect: "Amplifies Slowness and suppresses jumping."
+  toxic-corruption:
+    name: "&2Toxic Corruption"
+    trigger: "Poison + Hunger"
+    effect: "Deals venom damage and intensifies Hunger."
+  void-erosion:
+    name: "&5Void Erosion"
+    trigger: "Levitation + Wither"
+    effect: "Cancels Levitation, deals void damage, and pulls downward."
+  cursed-flame:
+    name: "&6Cursed Flame"
+    trigger: "Weakness without Fire Resistance"
+    effect: "Ignites the target and deals bonus burn damage."
+  nightmare-prison:
+    name: "&8Nightmare Prison"
+    trigger: "Blindness + Nausea + Darkness"
+    effect: "Inflicts heavy Slowness and Mining Fatigue."
+  blood-curse:
+    name: "&cBlood Curse"
+    trigger: "Wither + Weakness + Hunger"
+    effect: "Deals blood damage and reduces incoming healing."
+  frozen-abyss:
+    name: "&3Frozen Abyss"
+    trigger: "Slowness + Darkness"
+    effect: "Roots the target in place and deals frost damage."
+  soul-drain:
+    name: "&dSoul Drain"
+    trigger: "Wither + Blindness"
+    effect: "Drains health and restores the recent attacker."
+  cursed-armor:
+    name: "&7Cursed Armor"
+    trigger: "Full cursed armor set"
+    effect: "Reflects melee damage back while increasing damage taken."
+  venomous-lethargy:
+    name: "&aVenomous Lethargy"
+    trigger: "Poison + Slowness"
+    effect: "Deals toxic damage and applies Weakness and Slowness."
+  shattered-mind:
+    name: "&5Shattered Mind"
+    trigger: "Weakness + Nausea"
+    effect: "Applies Blindness, Mining Fatigue, and optional Darkness."
+
+chain:
+  activated: "{prefix}&6Chain triggered &8• &r{chain}"
+  cascade-of-death: "&4Cascade of Death"
+  frozen-nightmare: "&bFrozen Nightmare"
+  soul-corruption: "&2Soul Corruption"
+  void-flame: "&6Void Flame"
+  ultimate-despair: "&8Ultimate Despair"
+
+command:
+  no-permission: "{prefix}&cYou do not have permission to do that."
+  player-only: "{prefix}&cThis command can only be run by a player."
+  invalid-subcommand: "{prefix}&cUnknown subcommand. Use &f/cr help&c."
+  player-not-found: "{prefix}&cPlayer not found: &f{player}"
+  world-not-allowed: "{prefix}&cResonances are disabled in this world."
+  region-not-allowed: "{prefix}&cResonances are disabled in this WorldGuard region."
+
+  help:
+    header: "&d&lCurseResonance &8• &7Commands"
+    lines:
+      - "&8» &f/cr help &8- &7Show this list"
+      - "&8» &f/cr info &8- &7List all resonances and triggers"
+      - "&8» &f/cr gui &8- &7Open the resonance menu"
+      - "&8» &f/cr stats [player] &8- &7View player statistics"
+      - "&8» &f/cr test <resonance|clear> [player] &8- &7Trigger a test"
+      - "&8» &f/cr give <item> [player] &8- &7Give a counter item"
+      - "&8» &f/cr reload &8- &7Reload plugin files"
+
+  info:
+    header: "&d&lCurseResonance &8• &7Resonances &8({count})"
+    entry: "&8• {name} &8- &7{trigger}"
+    footer: "&7Use &f/cr test <key> &7to preview a resonance."
+
+  test:
+    usage: "{prefix}&7Usage: &f/cr test <resonance|clear> [player]"
+    console-usage: "{prefix}&7Console usage: &f/cr test <resonance|clear> <player>"
+    invalid: "{prefix}&cUnknown resonance key: &f{key}"
+    available: "{prefix}&7Keys: &f{keys}"
+    activated: "{prefix}&aApplied test trigger for {resonance}&a on &f{player}&a."
+    cleared: "{prefix}&aCleared effects and active resonances for &f{player}&a."
+
+  give:
+    usage: "{prefix}&7Usage: &f/cr give <soulshield|purification|antipotion|soultotem> [player]"
+    console-usage: "{prefix}&7Console usage: &f/cr give <item> <player>"
+    invalid: "{prefix}&cUnknown counter item: &f{item}"
+    success: "{prefix}&aGave &f{item}&a to &f{player}&a."
+
+stats:
+  header: "&d&lCurseResonance &8• &7Stats for &f{player}"
+  lines:
+    - "&8» &7Received: &f{received}"
+    - "&8» &7Triggered: &f{triggered}"
+    - "&8» &7Max Combo: &e{max_combo}"
+    - "&8» &7Chains: &6{chains}"
+    - "&8» &7Most Frequent: &r{most_frequent}"
+    - "&8» &7PvP Kills: &a{kills} &8| &7Deaths: &c{deaths}"
+  none: "&7None"
+  immunity: "&8» &7Immunity: &b{seconds}s"
+  anti-potion: "&8» &7Anti-Resonance: &d{seconds}s"
+
+counter:
+  disabled: "{prefix}&cThis counter item is currently disabled."
+  no-effects: "{prefix}&7No negative effects to cleanse."
+  soul-shield:
+    name: "&bSoul Shield"
+    lore:
+      - "&7Automatically blocks one resonance."
+      - "&8Consumed on trigger."
+    used: "{prefix}&bSoul Shield blocked a resonance."
+  purification-totem:
+    name: "&dPurification Totem"
+    lore:
+      - "&7Right-click to cleanse negative effects."
+      - "&8Consumed on use."
+    used: "{prefix}&dCleansed &f{count}&d negative effect(s)."
+  anti-potion:
+    name: "&5Anti-Resonance Potion"
+    lore:
+      - "&7Grants resonance immunity for &f{duration}s&7."
+      - "&8Right-click to drink."
+    activated: "{prefix}&dImmunity active for &f{duration}s&d."
+    warning: "{prefix}&eImmunity expires in &f{seconds}s&e."
+    expired: "{prefix}&7Anti-Resonance immunity has expired."
+  soul-totem:
+    name: "&6Soul Totem"
+    lore:
+      - "&7Right-click to cleanse negative effects."
+      - "&7Revives on death and clears debuffs."
+    used: "{prefix}&6Soul Totem cleansed &f{count}&6 negative effect(s)."
+    resurrected: "{prefix}&6Soul Totem revived you and cleared all debuffs."
+
+pvp:
+  shared-damage: "{prefix}&cShared resonance dealt &f{damage}&c damage."
+
+immunity:
+  activated: "{prefix}&bImmune to new resonances for &f{seconds}s&b."
+
+stacking:
+  activated: "{prefix}&e{count} resonances active &8(+{bonus}% bonus)"
+
+gui:
+  toggled: "{prefix}&7{state} {resonance}&7."
+  state-enabled: "&aEnabled"
+  state-disabled: "&cDisabled"

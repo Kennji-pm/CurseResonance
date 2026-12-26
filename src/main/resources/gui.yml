@@ -1,0 +1,92 @@
+title: "&8CurseResonance &8• &dMenu"
+size: 54
+filler: GRAY_STAINED_GLASS_PANE
+
+header:
+  slot: 4
+  material: BOOK
+  name: "&dResonance Overview"
+  lore:
+    - "&7Hover over an entry to view its trigger"
+    - "&7and effect details."
+    - ""
+    - "&8» &7Admins can click an entry to toggle it."
+
+counter-info:
+  slot: 49
+  material: TOTEM_OF_UNDYING
+  name: "&bCounter Items"
+  lore:
+    - "&8• &bSoul Shield &8- &7Blocks 1 resonance"
+    - "&8• &dPurification Totem &8- &7Cleanses debuffs"
+    - "&8• &5Anti-Resonance Potion &8- &7Temporary immunity"
+    - "&8• &6Soul Totem &8- &7Cleanse + revive"
+
+close:
+  slot: 45
+  material: BARRIER
+  name: "&cClose"
+  lore:
+    - "&7Close this menu."
+
+resonance-lore:
+  - "&8Trigger: &f{trigger}"
+  - "&8Effect: &7{effect}"
+  - "&8Cooldown: &f{cooldown}s"
+  - "&8Combo: &6Max {max_combo}x &7(+{combo_bonus}%/stack)"
+  - ""
+  - "{status}"
+  - "{admin_hint}"
+
+status:
+  enabled: "&aStatus: Enabled"
+  disabled: "&cStatus: Disabled"
+
+admin-hint: "&8Click to toggle."
+
+items:
+  total-decay:
+    slot: 10
+    material: WITHER_ROSE
+  despair:
+    slot: 11
+    material: CHAIN
+  endless-haunting:
+    slot: 12
+    material: PHANTOM_MEMBRANE
+  destructive-darkness:
+    slot: 13
+    material: COAL_BLOCK
+  frozen-soul:
+    slot: 14
+    material: BLUE_ICE
+  toxic-corruption:
+    slot: 15
+    material: SLIME_BALL
+  void-erosion:
+    slot: 16
+    material: END_CRYSTAL
+  cursed-flame:
+    slot: 19
+    material: BLAZE_POWDER
+  nightmare-prison:
+    slot: 20
+    material: SCULK
+  blood-curse:
+    slot: 21
+    material: REDSTONE
+  frozen-abyss:
+    slot: 22
+    material: PACKED_ICE
+  soul-drain:
+    slot: 23
+    material: SOUL_LANTERN
+  cursed-armor:
+    slot: 24
+    material: NETHERITE_CHESTPLATE
+  venomous-lethargy:
+    slot: 25
+    material: FERMENTED_SPIDER_EYE
+  shattered-mind:
+    slot: 31
+    material: AMETHYST_SHARD
