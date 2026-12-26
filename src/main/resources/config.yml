@@ -24,8 +24,8 @@ update-checker:
 
 notifications:
   chat:
-    # Off by default to avoid chat spam; action bar and boss bar handle live feedback.
-    enabled: false
+    # Sends an activation message in chat (rate-limited by cooldown-ms to avoid spam).
+    enabled: true
     cooldown-ms: 6000
     show-deactivation: false
   actionbar:
