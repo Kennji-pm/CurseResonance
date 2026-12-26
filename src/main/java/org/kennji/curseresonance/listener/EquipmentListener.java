@@ -32,6 +32,7 @@ public final class EquipmentListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(PlayerJoinEvent event) {
         schedule(event.getPlayer());
+        plugin.getUpdateCheckerService().notifyOnJoin(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

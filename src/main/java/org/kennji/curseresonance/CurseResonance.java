@@ -31,6 +31,7 @@ public final class CurseResonance extends JavaPlugin {
     private EffectVisualService effectVisualService;
     private PvPService pvpService;
     private StatsService statsService;
+    private UpdateCheckerService updateCheckerService;
     private WorldGuardHook worldGuardHook;
     private ResonanceGui resonanceGui;
     private EffectListener effectListener;
@@ -96,6 +97,9 @@ public final class CurseResonance extends JavaPlugin {
 
         resonanceEngine.start();
         displayService.start();
+
+        updateCheckerService = new UpdateCheckerService(this);
+        updateCheckerService.checkOnceOnStartup();
 
         getLogger().info("CurseResonance v" + getPluginMeta().getVersion()
                 + " enabled with " + resonanceRegistry.size() + " resonances.");
@@ -163,6 +167,10 @@ public final class CurseResonance extends JavaPlugin {
 
     public StatsService getStatsService() {
         return statsService;
+    }
+
+    public UpdateCheckerService getUpdateCheckerService() {
+        return updateCheckerService;
     }
 
     public WorldGuardHook getWorldGuardHook() {

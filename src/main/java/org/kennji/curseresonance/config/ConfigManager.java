@@ -35,6 +35,18 @@ public final class ConfigManager {
         return raw().getBoolean("general.debug", false);
     }
 
+    public boolean isUpdateCheckerEnabled() {
+        return raw().getBoolean("update-checker.enabled", true);
+    }
+
+    public boolean isUpdateNotifyConsole() {
+        return raw().getBoolean("update-checker.notify-console", true);
+    }
+
+    public boolean isUpdateNotifyIngame() {
+        return raw().getBoolean("update-checker.notify-ingame", true);
+    }
+
     public boolean isWorldAllowed(String worldName) {
         List<String> allowed = raw().getStringList("general.allowed-worlds");
         if (allowed.isEmpty()) {

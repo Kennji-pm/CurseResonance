@@ -25,5 +25,6 @@ public final class SessionListener implements Listener {
         plugin.getPvPService().removePlayer(uuid);
         plugin.getDisplayService().removePlayer(uuid);
         plugin.getCounterItemService().removePlayer(uuid);
+        plugin.getUpdateCheckerService().removePlayer(uuid);
     }
 }

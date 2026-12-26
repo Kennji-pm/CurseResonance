@@ -15,6 +15,13 @@ general:
   # Prints resonance activation details to console. Keep false on production servers.
   debug: false
 
+update-checker:
+  # Checks GitHub releases once on server startup only.
+  enabled: true
+  notify-console: true
+  # Notifies players with curseresonance.admin when they join.
+  notify-ingame: true
+
 notifications:
   chat:
     # Off by default to avoid chat spam; action bar and boss bar handle live feedback.

@@ -3,6 +3,10 @@ prefix: "&#9B59B6&lCurseResonance &8» &r"
 plugin:
   reloaded: "{prefix}&aConfiguration, messages, and menus reloaded."
 
+update:
+  available: "{prefix}&eA new version is available: &f{latest} &8(current: &7{current}&8) &8» &b{url}"
+  up-to-date: "{prefix}&aYou are running the latest version &f({current})&a."
+
 display:
   actionbar-format: "&cActive &8• &r{resonances}"
   actionbar-separator: "&8, "
