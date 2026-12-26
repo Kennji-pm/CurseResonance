@@ -86,7 +86,15 @@ public abstract class AbstractResonance implements Resonance {
             return;
         }
         plugin.getResonanceEngine().markResonanceDamage(player.getUniqueId(), key);
-        player.damage(amount);
+        int previousNoDamageTicks = player.getNoDamageTicks();
+        player.setNoDamageTicks(0);
+        try {
+            player.damage(amount);
+        } finally {
+            if (!player.isDead() && previousNoDamageTicks > 0) {
+                player.setNoDamageTicks(Math.max(player.getNoDamageTicks(), previousNoDamageTicks));
+            }
+        }
         plugin.getPvPService().applySharedDamage(player, amount);
     }
 

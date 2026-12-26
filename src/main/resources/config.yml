@@ -8,6 +8,9 @@ general:
   check-delay-ticks: 3
   # Periodic check interval for armor/equipment-based resonances.
   equipment-check-interval-ticks: 20
+  # Re-applies active resonances periodically while their trigger effects remain active (20 ticks = 1s).
+  repeat-while-active: true
+  active-tick-interval-ticks: 40
   # Cleanup interval for expired cooldowns, immunity, anti-potion warnings, and attacker tracking.
   cleanup-interval-ticks: 40
   # Fallback cooldown (ms) when a resonance does not define its own cooldown-ms.

@@ -63,6 +63,14 @@ public final class ConfigManager {
         return Math.max(5L, raw().getLong("general.equipment-check-interval-ticks", 20L));
     }
 
+    public long getActiveTickIntervalTicks() {
+        return Math.max(10L, raw().getLong("general.active-tick-interval-ticks", 40L));
+    }
+
+    public boolean isRepeatWhileActiveEnabled() {
+        return raw().getBoolean("general.repeat-while-active", true);
+    }
+
     public long getCleanupIntervalTicks() {
         return Math.max(20L, raw().getLong("general.cleanup-interval-ticks", 40L));
     }

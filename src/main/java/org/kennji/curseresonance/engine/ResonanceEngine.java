@@ -38,6 +38,7 @@ public final class ResonanceEngine {
 
     private BukkitTask cleanupTask;
     private BukkitTask equipmentTask;
+    private BukkitTask activeTickTask;
 
     public ResonanceEngine(CurseResonance plugin, ResonanceRegistry registry, ComboTracker comboTracker, ChainEngine chainEngine) {
         this.plugin = plugin;
@@ -50,6 +51,9 @@ public final class ResonanceEngine {
         ConfigManager cfg = plugin.getConfigManager();
         cleanupTask = Bukkit.getScheduler().runTaskTimer(plugin, this::cleanup, 40L, cfg.getCleanupIntervalTicks());
         equipmentTask = Bukkit.getScheduler().runTaskTimer(plugin, this::evaluateEquipmentAll, 20L, cfg.getEquipmentCheckIntervalTicks());
+        if (cfg.isRepeatWhileActiveEnabled()) {
+            activeTickTask = Bukkit.getScheduler().runTaskTimer(plugin, this::tickActiveAll, cfg.getActiveTickIntervalTicks(), cfg.getActiveTickIntervalTicks());
+        }
     }
 
     public void reload() {
@@ -67,6 +71,10 @@ public final class ResonanceEngine {
         if (equipmentTask != null) {
             equipmentTask.cancel();
             equipmentTask = null;
+        }
+        if (activeTickTask != null) {
+            activeTickTask.cancel();
+            activeTickTask = null;
         }
         trackedTasks.values().forEach(map -> map.values().forEach(list -> list.forEach(BukkitTask::cancel)));
         trackedTasks.clear();
@@ -93,6 +101,55 @@ public final class ResonanceEngine {
         for (Player player : Bukkit.getOnlinePlayers()) {
             if (!player.isDead()) {
                 evaluate(player, true);
+            }
+        }
+    }
+
+    private void tickActiveAll() {
+        ConfigManager cfg = plugin.getConfigManager();
+        if (!cfg.isRepeatWhileActiveEnabled()) {
+            return;
+        }
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (!player.isOnline() || player.isDead()) {
+                continue;
+            }
+            UUID uuid = player.getUniqueId();
+            Set<String> active = activeResonances.get(uuid);
+            if (active == null || active.isEmpty()) {
+                continue;
+            }
+            if (!cfg.isWorldAllowed(player.getWorld().getName())
+                    || hasExplicitBypass(player)
+                    || hasAntiPotion(uuid)
+                    || !plugin.getWorldGuardHook().isResonanceAllowed(player)) {
+                deactivateAll(player);
+                continue;
+            }
+            if (!suppressedPlayers.add(uuid)) {
+                continue;
+            }
+            try {
+                List<String> keys = new ArrayList<>(active);
+                for (String key : keys) {
+                    Resonance resonance = registry.get(key);
+                    if (resonance == null || !resonance.isEnabled() || !resonance.canActivate(player)) {
+                        deactivate(player, key);
+                        continue;
+                    }
+                    int combo = comboTracker.getCurrent(uuid, key);
+                    double wgMultiplier = plugin.getWorldGuardHook().getDamageMultiplier(player);
+                    double damageMult = (cfg.isComboEnabled() ? 1.0 + (combo - 1) * cfg.getComboDamagePerStack() : 1.0) * wgMultiplier;
+                    double durationMult = cfg.isComboEnabled() ? 1.0 + (combo - 1) * cfg.getComboDurationPerStack() : 1.0;
+                    resonance.apply(player, new ResonanceContext(combo, damageMult, durationMult));
+                    plugin.getDisplayService().markActive(player, key);
+                }
+            } catch (Exception ex) {
+                if (cfg.isDebug()) {
+                    plugin.getLogger().warning("Error ticking active resonances for " + player.getName() + ": " + ex.getMessage());
+                }
+            } finally {
+                suppressedPlayers.remove(uuid);
             }
         }
     }
@@ -388,7 +445,15 @@ public final class ResonanceEngine {
 
         if (damage > 0.0 && !player.isDead()) {
             markResonanceDamage(player.getUniqueId(), "stacking");
-            player.damage(damage);
+            int previousNoDamageTicks = player.getNoDamageTicks();
+            player.setNoDamageTicks(0);
+            try {
+                player.damage(damage);
+            } finally {
+                if (!player.isDead() && previousNoDamageTicks > 0) {
+                    player.setNoDamageTicks(Math.max(player.getNoDamageTicks(), previousNoDamageTicks));
+                }
+            }
         }
         if (cfg.isStackingNotify() && cfg.isChatNotificationEnabled()) {
             plugin.getMessageManager().send(player, "stacking.activated", Map.of(
